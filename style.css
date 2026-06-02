@@ -1,0 +1,1471 @@
+/* 
+   Pilipizza Aigues-Mortes
+   Style CSS - Thème Trattoria Italienne Traditionnelle et Conviviale
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=VT323&display=swap');
+
+:root {
+  /* Palette de couleurs */
+  --bg-primary: #FAF8F5;       /* Crème rustique chaleureux */
+  --bg-secondary: #F3EFE9;     /* Crème légèrement plus foncé */
+  --bg-dark: #1E1B18;          /* Noir/Charbon chaud */
+  --bg-dark-light: #2A2622;    /* Charbon secondaire */
+  --text-dark: #2C2825;        /* Texte principal sur fond clair */
+  --text-light: #F3EFE9;       /* Texte sur fond sombre */
+  --text-muted: #7E746C;       /* Texte secondaire */
+  
+  /* Couleurs thématiques italiennes */
+  --italy-green: #2F5A3D;      /* Vert basilic / olive */
+  --italy-green-light: #447B55;
+  --italy-red: #D9381E;        /* Rouge tomate mûre */
+  --italy-red-light: #EC5239;
+  --italy-yellow: #F4B942;     /* Jaune soleil / pâte dorée */
+  --italy-white: #FAF8F5;      /* Blanc crème */
+
+  /* Polices */
+  --font-title: 'Playfair Display', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-receipt: 'VT323', monospace;
+
+  /* Transitions & Ombres */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-sm: 0 2px 4px rgba(44, 40, 37, 0.05);
+  --shadow-md: 0 8px 16px rgba(44, 40, 37, 0.08);
+  --shadow-lg: 0 16px 32px rgba(44, 40, 37, 0.12);
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.05);
+  --border-radius: 12px;
+}
+
+/* Reset de base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  transition: var(--transition);
+}
+
+/* Liseré tricolore italien en haut du site */
+.tricolore-bar {
+  height: 6px;
+  width: 100%;
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+.tricolore-bar .green { background-color: var(--italy-green); flex: 1; }
+.tricolore-bar .white { background-color: #ffffff; flex: 1; }
+.tricolore-bar .red { background-color: var(--italy-red); flex: 1; }
+
+/* En-tête (Navbar) */
+header {
+  position: fixed;
+  top: 6px;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  background-color: rgba(250, 248, 245, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(44, 40, 37, 0.08);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+header.scrolled {
+  background-color: var(--bg-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+}
+
+.logo-text {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 1.6rem;
+  color: var(--italy-green);
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-sub {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--italy-red);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Menu de navigation */
+.nav-menu {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-link {
+  font-weight: 600;
+  font-size: 0.95rem;
+  position: relative;
+  padding: 5px 0;
+  color: var(--text-dark);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--italy-red);
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--italy-red);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Boutons principaux */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--italy-red);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(217, 56, 30, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: var(--italy-red-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(217, 56, 30, 0.3);
+}
+
+.btn-outline {
+  border: 2px solid var(--italy-green);
+  color: var(--italy-green);
+}
+
+.btn-outline:hover {
+  background-color: var(--italy-green);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-cart {
+  background-color: var(--bg-secondary);
+  border: 1px solid rgba(44, 40, 37, 0.15);
+  color: var(--text-dark);
+  padding: 10px 16px;
+  position: relative;
+}
+
+.btn-cart:hover {
+  background-color: var(--bg-primary);
+  border-color: var(--italy-green);
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--italy-red);
+  color: white;
+  font-size: 0.75rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Bouton hamburger pour mobile */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 1001;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: var(--text-dark);
+  border-radius: 3px;
+  transition: var(--transition);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 90vh;
+  padding-top: 100px;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-secondary);
+  overflow: hidden;
+}
+
+/* Motif vichy discret en arrière-plan */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(45deg, rgba(219, 56, 30, 0.02) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(219, 56, 30, 0.02) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(219, 56, 30, 0.02) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(219, 56, 30, 0.02) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  z-index: 1;
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hero-badge {
+  align-self: flex-start;
+  background-color: rgba(47, 90, 61, 0.1);
+  color: var(--italy-green);
+  border: 1px solid rgba(47, 90, 61, 0.2);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  font-family: var(--font-title);
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--bg-dark);
+}
+
+.hero-title span {
+  color: var(--italy-red);
+  position: relative;
+}
+
+.hero-title span::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background-color: var(--italy-yellow);
+  z-index: -1;
+  border-radius: 3px;
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 550px;
+}
+
+.hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 30px;
+  margin-top: 20px;
+  border-top: 1px solid rgba(44, 40, 37, 0.1);
+  padding-top: 25px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meta-icon {
+  font-size: 1.5rem;
+  color: var(--italy-green);
+}
+
+.meta-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.meta-text span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.hero-image-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 50%;
+  border: 12px solid #fff;
+  box-shadow: var(--shadow-lg);
+  animation: rotatePizza 60s linear infinite;
+}
+
+.hero-image:hover {
+  animation-play-state: paused;
+}
+
+@keyframes rotatePizza {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero-badge-float {
+  position: absolute;
+  background: var(--bg-dark);
+  color: #fff;
+  padding: 15px;
+  border-radius: 50%;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  top: 10px;
+  right: 10px;
+  transform: rotate(-10deg);
+  border: 3px dashed var(--italy-yellow);
+}
+
+.badge-float-title {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--italy-yellow);
+}
+
+.badge-float-text {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* Sections - Styles Généraux */
+section {
+  padding: 90px 24px;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 50px auto;
+}
+
+.section-badge {
+  color: var(--italy-red);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  color: var(--bg-dark);
+  font-weight: 800;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background-color: var(--italy-green);
+  margin: 10px auto 0 auto;
+  border-radius: 2px;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  margin-top: 15px;
+}
+
+/* Histoire / Concept Section */
+.about {
+  background-color: var(--bg-primary);
+}
+
+.about-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-img-box {
+  position: relative;
+}
+
+.about-img {
+  width: 100%;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg);
+  border: 8px solid #fff;
+}
+
+.about-decor-vichy {
+  position: absolute;
+  bottom: -20px;
+  left: -20px;
+  width: 150px;
+  height: 150px;
+  background-image: 
+    linear-gradient(45deg, var(--italy-red) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--italy-red) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--italy-red) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--italy-red) 75%);
+  background-size: 16px 16px;
+  opacity: 0.15;
+  z-index: -1;
+  border-radius: var(--border-radius);
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-text {
+  color: var(--text-dark);
+  font-size: 1.05rem;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.about-feature-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.feature-icon-wrapper {
+  background-color: rgba(47, 90, 61, 0.08);
+  color: var(--italy-green);
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.feature-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Carte / Menu Section */
+.menu-section {
+  background-color: var(--bg-secondary);
+}
+
+.menu-filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  padding: 10px 22px;
+  background-color: #fff;
+  border: 1px solid rgba(44, 40, 37, 0.1);
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-btn:hover {
+  border-color: var(--italy-red);
+  color: var(--italy-red);
+}
+
+.filter-btn.active {
+  background-color: var(--italy-red);
+  color: #fff;
+  border-color: var(--italy-red);
+  box-shadow: 0 4px 10px rgba(217, 56, 30, 0.15);
+}
+
+.menu-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+/* Carte de Pizza / Plat */
+.pizza-card {
+  background-color: #fff;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(44, 40, 37, 0.05);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  transition: var(--transition);
+}
+
+.pizza-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(47, 90, 61, 0.15);
+}
+
+.pizza-card-img-wrapper {
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--bg-secondary);
+}
+
+.pizza-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.pizza-card:hover .pizza-card-img {
+  transform: scale(1.08);
+}
+
+.pizza-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: var(--italy-green);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.pizza-badge.spicy {
+  background-color: var(--italy-red);
+}
+
+.pizza-badge.veggie {
+  background-color: #559b37;
+}
+
+.pizza-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 12px;
+}
+
+.pizza-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pizza-card-title {
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  color: var(--bg-dark);
+  font-weight: 800;
+}
+
+.pizza-card-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--italy-red);
+  white-space: nowrap;
+}
+
+.pizza-card-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  flex-grow: 1;
+}
+
+.pizza-card-footer {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed rgba(44, 40, 37, 0.1);
+  padding-top: 15px;
+}
+
+.pizza-ingredients-summary {
+  font-size: 0.75rem;
+  color: var(--italy-green);
+  font-weight: 600;
+}
+
+.btn-add-cart {
+  background-color: var(--italy-green);
+  color: white;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  box-shadow: 0 3px 6px rgba(47, 90, 61, 0.15);
+}
+
+.btn-add-cart:hover {
+  background-color: var(--italy-green-light);
+  transform: scale(1.1);
+  box-shadow: 0 4px 10px rgba(47, 90, 61, 0.25);
+}
+
+/* Distributeur Section (Pili Distrib') */
+.distrib-section {
+  background-color: var(--bg-primary);
+  position: relative;
+}
+
+.distrib-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.distrib-img-box {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.distrib-img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg);
+  border: 8px solid #fff;
+}
+
+.distrib-decor-italy {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 120px;
+  height: 120px;
+  border: 4px solid var(--italy-yellow);
+  z-index: -1;
+  border-radius: var(--border-radius);
+}
+
+.distrib-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.distrib-badge {
+  align-self: flex-start;
+  background-color: var(--italy-red);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.distrib-title {
+  font-family: var(--font-title);
+  font-size: 2.2rem;
+  color: var(--bg-dark);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.distrib-text {
+  font-size: 1.05rem;
+  color: var(--text-dark);
+}
+
+.distrib-points {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.distrib-point-item {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.distrib-point-icon {
+  color: var(--italy-red);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.distrib-point-text {
+  font-size: 0.95rem;
+}
+
+.distrib-point-text strong {
+  color: var(--bg-dark);
+}
+
+.distrib-footer {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: var(--bg-secondary);
+  border-left: 4px solid var(--italy-yellow);
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+}
+
+.distrib-footer-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--bg-dark);
+  margin-bottom: 5px;
+}
+
+.distrib-footer-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Tiroir du panier (Order Drawer / Ticket de Caisse) */
+.cart-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(44, 40, 37, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 1002;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.cart-drawer-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-lg);
+  z-index: 1003;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 24px;
+}
+
+.cart-drawer.open {
+  transform: translateX(-420px);
+}
+
+.cart-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(44, 40, 37, 0.1);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.cart-drawer-title {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--bg-dark);
+}
+
+.btn-close-drawer {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+}
+
+.btn-close-drawer:hover {
+  color: var(--italy-red);
+}
+
+/* Le fameux style "Ticket de Caisse / Scontrino" */
+.receipt-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  background-color: #fff;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  border-radius: 4px;
+  position: relative;
+  font-family: var(--font-receipt);
+  font-size: 1.3rem;
+  color: #222;
+  line-height: 1.3;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dentelle du ticket de caisse en haut et en bas */
+.receipt-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background-image: linear-gradient(-135deg, var(--bg-secondary) 3px, transparent 0), linear-gradient(135deg, var(--bg-secondary) 3px, transparent 0);
+  background-position: left top;
+  background-repeat: repeat-x;
+  background-size: 8px 6px;
+}
+
+.receipt-container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background-image: linear-gradient(-45deg, var(--bg-secondary) 3px, transparent 0), linear-gradient(45deg, var(--bg-secondary) 3px, transparent 0);
+  background-position: left bottom;
+  background-repeat: repeat-x;
+  background-size: 8px 6px;
+}
+
+.receipt-body {
+  padding: 10px 0;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.receipt-header {
+  text-align: center;
+  border-bottom: 2px dashed #999;
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.receipt-logo {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.receipt-shop-name {
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+.receipt-shop-info {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.receipt-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 2px dashed #999;
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+}
+
+.receipt-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.receipt-item-row1 {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+}
+
+.receipt-item-name {
+  text-transform: uppercase;
+}
+
+.receipt-item-row2 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  color: #555;
+  padding-left: 15px;
+}
+
+.receipt-item-actions {
+  display: flex;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  margin-top: 4px;
+  padding-left: 15px;
+}
+
+.receipt-action-btn {
+  color: var(--italy-red);
+  font-weight: bold;
+}
+
+.receipt-action-btn:hover {
+  text-decoration: underline;
+}
+
+.receipt-empty-msg {
+  text-align: center;
+  color: #888;
+  margin: auto 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.receipt-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-weight: bold;
+}
+
+.receipt-total-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.receipt-total-row.grand-total {
+  font-size: 1.7rem;
+  border-top: 1px dashed #222;
+  padding-top: 10px;
+  margin-top: 5px;
+}
+
+.receipt-footer-msg {
+  text-align: center;
+  border-top: 2px dashed #999;
+  padding-top: 15px;
+  margin-top: auto;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.cart-drawer-footer {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-order-call {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--italy-red);
+  color: white;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(217, 56, 30, 0.25);
+}
+
+.btn-order-call:hover {
+  background-color: var(--italy-red-light);
+  transform: translateY(-2px);
+}
+
+
+
+/* Contact & Accès Section */
+.contact-section {
+  background-color: var(--bg-secondary);
+}
+
+.contact-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: stretch;
+}
+
+.contact-info-card {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(44, 40, 37, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  height: 100%;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.contact-icon-box {
+  background-color: rgba(217, 56, 30, 0.08);
+  color: var(--italy-red);
+  padding: 10px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.contact-item-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--bg-dark);
+}
+
+.contact-item-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.contact-item-desc a:hover {
+  color: var(--italy-red);
+}
+
+/* Indicateur Ouvert / Fermé dynamique */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-badge.open {
+  background-color: rgba(47, 90, 61, 0.1);
+  color: var(--italy-green);
+}
+
+.status-badge.closed {
+  background-color: rgba(217, 56, 30, 0.1);
+  color: var(--italy-red);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.contact-socials {
+  border-top: 1px solid rgba(44, 40, 37, 0.1);
+  padding-top: 25px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.social-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--bg-dark);
+}
+
+.social-icon-btn {
+  background-color: var(--bg-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.social-icon-btn:hover {
+  background-color: var(--italy-red);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Map stylisée en CSS/Vectoriel ou carte interactive embed */
+.map-card {
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 8px solid #fff;
+  height: 100%;
+  position: relative;
+  min-height: 350px;
+}
+
+.map-card iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* Pied de page (Footer) */
+footer {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  padding: 60px 24px 20px 24px;
+  position: relative;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background-image: 
+    linear-gradient(45deg, var(--italy-red) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--italy-red) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--italy-red) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--italy-red) 75%);
+  background-size: 20px 10px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr;
+  gap: 40px;
+  border-bottom: 1px solid rgba(250, 248, 245, 0.1);
+  padding-bottom: 40px;
+  margin-bottom: 20px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.footer-logo-text {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--italy-yellow);
+}
+
+.footer-desc {
+  font-size: 0.9rem;
+  color: #a89f95;
+  max-width: 320px;
+}
+
+.footer-links-col {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.footer-col-title {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #fff;
+  border-bottom: 2px solid var(--italy-green);
+  padding-bottom: 8px;
+  align-self: flex-start;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-link {
+  font-size: 0.9rem;
+  color: #a89f95;
+}
+
+.footer-link:hover {
+  color: var(--italy-yellow);
+  padding-left: 5px;
+}
+
+.footer-hours-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 15px;
+  font-size: 0.9rem;
+  color: #a89f95;
+}
+
+.footer-day {
+  font-weight: 600;
+  color: #fff;
+}
+
+.footer-copy {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #70675f;
+}
+
+/* Animations d'entrée */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 992px) {
+  .hero-container, .about-grid, .distrib-grid, .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .hero-content {
+    text-align: center;
+    align-items: center;
+  }
+  
+  .hero-badge, .hero-desc {
+    align-self: center;
+  }
+  
+  .hero-btns {
+    justify-content: center;
+  }
+  
+  .hero-meta {
+    justify-content: center;
+  }
+  
+  .hero-image-wrapper {
+    order: -1;
+  }
+  
+  .about-img-box {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .distrib-img-box {
+    max-width: 450px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+  
+  .nav-menu {
+    position: fixed;
+    top: 60px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 60px);
+    background-color: var(--bg-primary);
+    flex-direction: column;
+    padding: 50px 24px;
+    transition: var(--transition);
+    box-shadow: var(--shadow-lg);
+    z-index: 998;
+  }
+  
+  .nav-menu.active {
+    left: 0;
+  }
+  
+  .nav-menu li {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .nav-link {
+    font-size: 1.2rem;
+    display: block;
+    padding: 15px 0;
+  }
+  
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}

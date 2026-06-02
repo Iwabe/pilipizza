@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilipizza Aigues-Mortes | Pizzeria Italienne Traditionnelle & Distributeur 24/7</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Découvrez Pilipizza à Aigues-Mortes : d'authentiques pizzas italiennes artisanales faites maison avec amour. Profitez de notre terrasse conviviale ou commandez via notre distributeur automatique Pili Distrib disponible 24h/24 et 7j/7.">
+  <meta name="keywords" content="Pilipizza, pizza Aigues-Mortes, pizzeria italienne, distributeur pizza Aigues-Mortes, pizza artisanale, commander pizza Aigues-Mortes">
+  <meta name="author" content="Pilipizza">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pilipizza Aigues-Mortes | Pizzeria Italienne & Distributeur 24h/24">
+  <meta property="og:description" content="Découvrez nos pizzas italiennes artisanales à Aigues-Mortes. Sur place, à emporter ou via notre distributeur automatique 24h/7j.">
+  <meta property="og:image" content="images/pizza_hero.png">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Liseré Tricolore Italien -->
+  <div class="tricolore-bar">
+    <div class="green"></div>
+    <div class="white"></div>
+    <div class="red"></div>
+  </div>
+
+  <!-- En-tête (Navigation) -->
+  <header id="main-header">
+    <div class="nav-container">
+      <a href="#" class="logo-wrapper" id="nav-logo">
+        <span class="logo-icon">🍕</span>
+        <div class="logo-text">
+          PiliPizza
+          <span class="logo-sub">Aigues-Mortes</span>
+        </div>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu-list">
+          <li><a href="#hero-section" class="nav-link">Accueil</a></li>
+          <li><a href="#about-section" class="nav-link">Notre Histoire</a></li>
+          <li><a href="#menu-section" class="nav-link">La Carte</a></li>
+          <li><a href="#distrib-section" class="nav-link">Pili Distrib' 24/7</a></li>
+          <li><a href="#contact-section" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      
+      <div class="nav-right">
+        <button class="btn btn-cart" id="btn-open-cart" aria-label="Ouvrir le panier">
+          <i data-lucide="shopping-basket"></i>
+          <span class="cart-count" id="cart-count-badge">0</span>
+        </button>
+        <a href="tel:0466517906" class="btn btn-outline btn-phone-header" id="btn-call-nav">
+          <i data-lucide="phone"></i> 04 66 51 79 06
+        </a>
+        <button class="hamburger" id="hamburger-menu" aria-label="Menu de navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="hero-section">
+      <div class="hero-container">
+        <div class="hero-content reveal">
+          <span class="hero-badge">🍕 Pizzeria Italienne Authentique</span>
+          <h1 class="hero-title">Le goût vrai de la <span>Pizza Italienne</span> à Aigues-Mortes</h1>
+          <p class="hero-desc">Pâte artisanale à maturation lente (48h à 72h), sauce tomate mitonnée maison, ingrédients frais et locaux. Dégustez nos pizzas sur notre terrasse chaleureuse ou emportez-les chez vous !</p>
+          <div class="hero-btns">
+            <a href="#menu-section" class="btn btn-primary" id="hero-view-menu">
+              <i data-lucide="book-open"></i> Découvrir la Carte
+            </a>
+            <a href="#distrib-section" class="btn btn-outline" id="hero-view-distrib">
+              <i data-lucide="clock"></i> Distributeur 24h/24
+            </a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <i data-lucide="map-pin" class="meta-icon"></i>
+              <div class="meta-text">
+                Impasse Carrièrette
+                <span>Aigues-Mortes (Hors des remparts)</span>
+              </div>
+            </div>
+            <div class="meta-item">
+              <i data-lucide="truck" class="meta-icon"></i>
+              <div class="meta-text">
+                Vente à emporter &amp; Livraison
+                <span>Tous les soirs (sauf mardi)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image-wrapper reveal">
+          <img src="images/pizza_hero.png" alt="Pizza italienne traditionnelle fraîchement sortie du four" class="hero-image">
+          <div class="hero-badge-float">
+            <span class="badge-float-title">Pâte</span>
+            <span class="badge-float-text">Artisanale</span>
+            <span class="badge-float-title">48H</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notre Histoire / Concept -->
+    <section class="about" id="about-section">
+      <div class="about-grid">
+        <div class="about-img-box reveal">
+          <img src="images/pizzeria_ambient.png" alt="Terrasse accueillante de Pilipizza à Aigues-Mortes" class="about-img">
+          <div class="about-decor-vichy"></div>
+        </div>
+        <div class="about-content reveal">
+          <span class="section-badge">Notre Philosophie</span>
+          <h2 class="section-title">De la Camargue à l'Italie</h2>
+          <p class="about-text">Situé juste en dehors des célèbres remparts médiévaux d'Aigues-Mortes, <strong>Pilipizza</strong> vous propose une escale gourmande aux saveurs ensoleillées de l'Italie. Dans une ambiance de trattoria conviviale et décontractée, Frédéric et son équipe vous accueillent sur leur jolie terrasse pour partager un moment simple et savoureux en famille ou entre amis.</p>
+          <p class="about-text">Notre secret ? Le respect des traditions. Nous sélectionnons rigoureusement nos ingrédients : charcuteries et fromages directement importés d'Italie, associés à des produits locaux de saison. Et pour accompagner votre repas, découvrez notre sélection de bières artisanales de Camargue !</p>
+          
+          <div class="about-features">
+            <div class="about-feature-item">
+              <div class="feature-icon-wrapper">
+                <i data-lucide="flame"></i>
+              </div>
+              <div>
+                <h3 class="feature-title">Pâte Artisanale</h3>
+                <p class="feature-desc">Une farine de blé italien supérieure pour une pâte légère et croustillante.</p>
+              </div>
+            </div>
+            <div class="about-feature-item">
+              <div class="feature-icon-wrapper">
+                <i data-lucide="leaf"></i>
+              </div>
+              <div>
+                <h3 class="feature-title">Ingrédients Frais</h3>
+                <p class="feature-desc">Pas de produits surgelés. Nos herbes, légumes et garnitures sont frais du jour.</p>
+              </div>
+            </div>
+            <div class="about-feature-item">
+              <div class="feature-icon-wrapper">
+                <i data-lucide="beer"></i>
+              </div>
+              <div>
+                <h3 class="feature-title">Bières Locales</h3>
+                <p class="feature-desc">Une carte des boissons qui met à l'honneur les micro-brasseries d'Aigues-Mortes.</p>
+              </div>
+            </div>
+            <div class="about-feature-item">
+              <div class="feature-icon-wrapper">
+                <i data-lucide="smile"></i>
+              </div>
+              <div>
+                <h3 class="feature-title">Accueil Chaleureux</h3>
+                <p class="feature-desc">Un service souriant pour vous faire sentir comme à la maison.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- La Carte Interactive -->
+    <section class="menu-section" id="menu-section">
+      <div class="section-header reveal">
+        <span class="section-badge">Le Menu</span>
+        <h2 class="section-title">Nos Pizzas &amp; Spécialités</h2>
+        <p class="section-desc">Choisissez parmi nos recettes traditionnelles italiennes. Ajoutez-les au panier pour simuler votre commande puis appelez-nous !</p>
+      </div>
+
+      <!-- Filtres de Catégories -->
+      <div class="menu-filters reveal" id="menu-category-filters">
+        <button class="filter-btn active" data-category="all">Toute la carte</button>
+        <button class="filter-btn" data-category="classiques">Les Classiques</button>
+        <button class="filter-btn" data-category="speciales">Les Spéciales</button>
+        <button class="filter-btn" data-category="pates">Pâtes &amp; Plats</button>
+        <button class="filter-btn" data-category="desserts">Desserts Maison</button>
+        <button class="filter-btn" data-category="boissons">Boissons &amp; Bières</button>
+      </div>
+
+      <!-- Grille des Plats -->
+      <div class="menu-grid reveal" id="pizza-menu-grid">
+        <!-- Rempli dynamiquement en JS -->
+      </div>
+    </section>
+
+    <!-- Pili Distrib' Section -->
+    <section class="distrib-section" id="distrib-section">
+      <div class="distrib-grid">
+        <div class="distrib-content reveal">
+          <span class="distrib-badge"><i data-lucide="sparkles"></i> Service 24h/24 &amp; 7j/7</span>
+          <h2 class="distrib-title">Découvrez notre Distributeur automatique : Le Pili Distrib'</h2>
+          <p class="distrib-text">Une envie de pizza à minuit ? Pendant les heures de fermeture ? Aucun problème ! Notre distributeur automatique de pizzas fraîches et artisanales est implanté à Aigues-Mortes pour répondre à toutes vos faims nocturnes ou pressées.</p>
+          
+          <div class="distrib-points">
+            <div class="distrib-point-item">
+              <span class="distrib-point-icon">✓</span>
+              <p class="distrib-point-text"><strong>Pizzas fraîches :</strong> Les pizzas sont pré-cuisinées chaque jour par notre pizzaiolo dans notre cuisine avec la même pâte et les mêmes ingrédients de qualité, puis placées dans le distributeur réfrigéré.</p>
+            </div>
+            <div class="distrib-point-item">
+              <span class="distrib-point-icon">✓</span>
+              <p class="distrib-point-text"><strong>Prêtes en 3 minutes :</strong> Choisissez votre pizza sur l'écran tactile, elle est cuite sur place en seulement 3 minutes et vous est servie brûlante dans sa boîte en carton.</p>
+            </div>
+            <div class="distrib-point-item">
+              <span class="distrib-point-icon">✓</span>
+              <p class="distrib-point-text"><strong>Option froide :</strong> Vous préférez la cuire chez vous ? Choisissez l'option pizza froide, disponible en 30 secondes, prête à passer dans votre four.</p>
+            </div>
+          </div>
+
+          <div class="distrib-footer">
+            <h3 class="distrib-footer-title">Où le trouver ?</h3>
+            <p class="distrib-footer-desc">Directement accolé à notre pizzeria Impasse Carrièrette, avec un parking facile d'accès juste devant pour récupérer vos pizzas sans perdre de temps.</p>
+          </div>
+        </div>
+        <div class="distrib-img-box reveal">
+          <img src="images/pili_distrib.jpg" alt="Distributeur automatique de pizzas Pili Distrib à Aigues-Mortes" class="distrib-img">
+          <div class="distrib-decor-italy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Accès Section -->
+    <section class="contact-section" id="contact-section">
+      <div class="section-header reveal">
+        <span class="section-badge">Où Sommes-Nous ?</span>
+        <h2 class="section-title">Nous Contacter &amp; Venir</h2>
+        <p class="section-desc">Une question, une commande ? Retrouvez toutes nos coordonnées ci-dessous.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Infos Pratiques -->
+        <div class="contact-info-card reveal">
+          <div class="contact-details">
+            
+            <div class="contact-item">
+              <div class="contact-icon-box">
+                <i data-lucide="map-pin"></i>
+              </div>
+              <div>
+                <h3 class="contact-item-title">Notre Adresse</h3>
+                <p class="contact-item-desc">Impasse Carrièrette, 30220 Aigues-Mortes</p>
+                <p class="contact-item-desc"><em>Parking facile et accessible juste en face.</em></p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon-box">
+                <i data-lucide="phone"></i>
+              </div>
+              <div>
+                <h3 class="contact-item-title">Téléphone</h3>
+                 <p class="contact-item-desc"><a href="tel:0466517906"><strong>04 66 51 79 06</strong></a> &nbsp;|&nbsp; <a href="tel:0789870079"><strong>07 89 87 00 79</strong></a></p>
+                 <p class="contact-item-desc">Appelez-nous pour commander vos pizzas à emporter ou réserver une table.</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon-box">
+                <i data-lucide="clock"></i>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <h3 class="contact-item-title">Horaires d'Ouverture</h3>
+                  <div class="status-badge" id="restaurant-status">
+                    <span class="status-dot"></span>
+                    <span id="status-text">Vérification...</span>
+                  </div>
+                </div>
+                <p class="contact-item-desc">Lundi, Mercredi, Jeudi, Vendredi : 18h00 – 22h00</p>
+                <p class="contact-item-desc">Samedi, Dimanche : 17h00 – 22h00</p>
+                <p class="contact-item-desc"><strong>Mardi : Fermé</strong></p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="contact-socials">
+            <span class="social-title">Suivez-nous :</span>
+            <a href="https://www.facebook.com/p/Pilipizza-aigues-mortes-100063573011094/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Suivre Pilipizza sur Facebook">
+              <i data-lucide="facebook"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Google Maps Iframe Embed -->
+        <div class="map-card reveal">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2894.460830491953!2d4.186835676751241!3d43.56845347110599!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12b43b679ffef5fb%3A0x6b44a4918e950854!2sImpasse%20Carri%C3%A8rette%2C%2030220%20Aigues-Mortes!5e0!3m2!1sfr!2sfr!4v1717234500000!5m2!1sfr!2sfr" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Carte montrant la localisation de Pilipizza à Aigues-Mortes">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Tiroir du panier (Panier en Ticket de Caisse) -->
+  <div class="cart-drawer-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-drawer-title">
+    <div class="cart-drawer-header">
+      <h2 id="cart-drawer-title" class="cart-drawer-title">Votre Commande</h2>
+      <button class="btn-close-drawer" id="btn-close-cart" aria-label="Fermer le panier">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    
+    <!-- Le Ticket de caisse scontrino -->
+    <div class="receipt-container">
+      <div class="receipt-body">
+        
+        <div class="receipt-header">
+          <div class="receipt-logo">🍕</div>
+          <div class="receipt-shop-name">PiliPizza</div>
+          <div class="receipt-shop-info">Aigues-Mortes - Tél: 04 66 51 79 06</div>
+          <div class="receipt-shop-info" id="receipt-date-time">Le 02/06/2026 à 09:40</div>
+        </div>
+        
+        <!-- Liste des éléments commandés -->
+        <div class="receipt-items" id="receipt-items-list">
+          <!-- Injecté par JavaScript -->
+          <div class="receipt-empty-msg">Votre panier est vide pour l'instant.<br>Parcourez notre carte et ajoutez de délicieuses pizzas !</div>
+        </div>
+        
+        <!-- Totaux -->
+        <div class="receipt-totals" id="receipt-totals-box" style="display: none;">
+          <div class="receipt-total-row">
+            <span>SOUS-TOTAL</span>
+            <span id="receipt-subtotal">0,00 €</span>
+          </div>
+          <div class="receipt-total-row">
+            <span>TAXE (TVA 10%)</span>
+            <span id="receipt-tax">0,00 €</span>
+          </div>
+          <div class="receipt-total-row grand-total">
+            <span>TOTAL NET</span>
+            <span id="receipt-total">0,00 €</span>
+          </div>
+        </div>
+        
+        <div class="receipt-footer-msg">
+          Grazie mille e buon appetito!
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="cart-drawer-footer">
+      <a href="tel:0466517906" class="btn btn-order-call" id="btn-submit-call">
+        <i data-lucide="phone"></i> Appeler pour commander
+      </a>
+    </div>
+  </aside>
+
+  <!-- Pied de Page (Footer) -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="footer-logo-text">🍕 PiliPizza</span>
+        <p class="footer-desc">Votre pizzeria traditionnelle italienne au cœur d'Aigues-Mortes. Des produits de qualité, un accueil chaleureux et des pizzas disponibles 24h/24.</p>
+        <div class="contact-item">
+          <i data-lucide="map-pin" style="color:var(--italy-yellow); margin-top:3px;"></i>
+          <span style="font-size:0.85rem; color:#a89f95;">Impasse Carrièrette, 30220 Aigues-Mortes</span>
+        </div>
+      </div>
+      
+      <div class="footer-links-col">
+        <h3 class="footer-col-title">Liens rapides</h3>
+        <ul class="footer-links">
+          <li><a href="#hero-section" class="footer-link">Accueil</a></li>
+          <li><a href="#about-section" class="footer-link">Notre Histoire</a></li>
+          <li><a href="#menu-section" class="footer-link">La Carte</a></li>
+          <li><a href="#distrib-section" class="footer-link">Distributeur Pili Distrib'</a></li>
+          <li><a href="#contact-section" class="footer-link">Contact &amp; Horaires</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-links-col">
+        <h3 class="footer-col-title">Horaires de la Pizzeria</h3>
+        <div class="footer-hours-grid">
+          <span class="footer-day">Lundi :</span>
+          <span>18h00 – 22h00</span>
+          
+          <span class="footer-day">Mardi :</span>
+          <span style="color:var(--italy-red); font-weight:bold;">Fermé</span>
+          
+          <span class="footer-day">Mercredi :</span>
+          <span>18h00 – 22h00</span>
+          
+          <span class="footer-day">Jeudi :</span>
+          <span>18h00 – 22h00</span>
+          
+          <span class="footer-day">Vendredi :</span>
+          <span>18h00 – 22h00</span>
+          
+          <span class="footer-day">Samedi :</span>
+          <span>17h00 – 22h00</span>
+          
+          <span class="footer-day">Dimanche :</span>
+          <span>17h00 – 22h00</span>
+        </div>
+        <p style="font-size:0.75rem; color:#888; margin-top:10px;"><em>* Distributeur Pili Distrib' disponible 24h/24 et 7j/7.</em></p>
+      </div>
+    </div>
+    <div class="footer-copy">
+      <p>&copy; 2026 Pilipizza Aigues-Mortes. Tous droits réservés. Cuisiné avec passion.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
