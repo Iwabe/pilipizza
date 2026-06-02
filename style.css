@@ -898,7 +898,7 @@ section {
 .cart-drawer {
   position: fixed;
   top: 0;
-  right: -420px;
+  right: 0;
   width: 100%;
   max-width: 400px;
   height: 100%;
@@ -907,12 +907,13 @@ section {
   z-index: 1003;
   display: flex;
   flex-direction: column;
+  transform: translateX(100%);
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   padding: 24px;
 }
 
 .cart-drawer.open {
-  transform: translateX(-420px);
+  transform: translateX(0);
 }
 
 .cart-drawer-header {
